@@ -1,0 +1,10 @@
+version: "3.8"
+services:
+  apiGymPass:
+    image: bitnami/postgresql
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRESQL_USERNAME=rabbit
+      - POSTGRESQL_PASSWORD=docker
+      - POSTGRESQL_DATABASE=apiGymPass
