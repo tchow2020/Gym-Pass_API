@@ -8,9 +8,9 @@ export class InMemoryUsersRepository implements usersRepository {
     async create(data: Prisma.UserCreateInput) {
         const user = {
             id: 'ironman-id',
-            name: 'Ironman',
-            email: 'mark1@example.com',
-            password_hash: '123456',
+            name: data.name,
+            email: data.email,
+            password_hash: data.password_hash,
             created_at: new Date(),
         }
 
