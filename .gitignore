@@ -3,3 +3,4 @@ build
 pnpm-lock.yaml
 .env
 /generated/prisma
+coverage
