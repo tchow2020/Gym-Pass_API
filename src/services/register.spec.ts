@@ -30,8 +30,6 @@ describe('Register Service', () => {
             password: '123456'
         })
 
-        console.log("User password hash:", user.password_hash)
-
         const isPasswordCorrectlyHashed = await compare('123456', user.password_hash)
 
         expect(isPasswordCorrectlyHashed).toBe(true)
@@ -49,7 +47,7 @@ describe('Register Service', () => {
             password: '123456'
         })
 
-        expect(() =>
+        await expect(() =>
             registerUserService.execute({
                 name: 'Ironman',
                 email,
