@@ -1,8 +1,8 @@
 import { FastifyRequest, FastifyReply } from "fastify";
 import z from "zod";
 import { RegisterUserService } from "@/services/register";
-import { PrismaUsersRepository } from "@/repositories/prisma/prisma-users-repository";
-import { UserAlreadyExistsError } from "@/services/errors/user-already-exists";
+import { PrismaUsersRepository } from "@/repositories/prisma/prismaUsersRepository";
+import { UserAlreadyExistsError } from "@/services/errors/userAlreadyExists";
 
 export async function registerUser(request: FastifyRequest, reply: FastifyReply) {
     const registerBodySchema = z.object({
