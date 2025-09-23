@@ -1,6 +1,6 @@
-import { usersRepository } from "@/repositories/users-repository";
+import { usersRepository } from "@/repositories/usersRepository";
 import { hash } from "bcryptjs"
-import { UserAlreadyExistsError } from "./errors/user-already-exists";
+import { UserAlreadyExistsError } from "./errors/userAlreadyExists";
 import { User } from "generated/prisma";
 
 interface registerUserService {
