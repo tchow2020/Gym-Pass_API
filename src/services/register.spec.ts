@@ -1,16 +1,20 @@
-import { expect, describe, it } from 'vitest'
+import { expect, describe, it, beforeEach } from 'vitest'
 import { RegisterUserService } from './register'
 import { compare } from 'bcryptjs'
 import { InMemoryUsersRepository } from '@/repositories/in-memory/inMemoryUsersRepository'
 import { UserAlreadyExistsError } from './errors/userAlreadyExists'
 
 // Unit Test
+let usersRepository: InMemoryUsersRepository
+let registerUserService: RegisterUserService
 
 describe('Register Service', () => {
-    it('should be able to register', async () => {
-        const usersRepository = new InMemoryUsersRepository()
-        const registerUserService = new RegisterUserService(usersRepository)
+    beforeEach(() => {
+        usersRepository = new InMemoryUsersRepository()
+        registerUserService = new RegisterUserService(usersRepository)
+    })
 
+    it('should be able to register', async () => {
         const { user } = await registerUserService.execute({
             name: 'Ironman',
             email: 'mark1@example.com',
@@ -21,9 +25,6 @@ describe('Register Service', () => {
     });
 
     it('should hash user password upon registration', async () => {
-        const usersRepository = new InMemoryUsersRepository()
-        const registerUserService = new RegisterUserService(usersRepository)
-
         const { user } = await registerUserService.execute({
             name: 'Ironman',
             email: 'mark1@example.com',
@@ -36,9 +37,6 @@ describe('Register Service', () => {
     });
 
     it('should not be able to register with same email', async () => {
-        const usersRepository = new InMemoryUsersRepository()
-        const registerUserService = new RegisterUserService(usersRepository)
-
         const email = 'mark1@example.com'
 
         await registerUserService.execute({
