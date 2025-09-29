@@ -3,13 +3,13 @@ import { hash } from "bcryptjs"
 import { UserAlreadyExistsError } from "./errors/userAlreadyExists";
 import { User } from "generated/prisma";
 
-interface registerUserService {
+interface registerUserServiceRequest {
     name: string;
     email: string;
     password: string;
 }
 
-interface registerUserResponse {
+interface registerUserServiceResponse {
     user: User
 }
 
@@ -18,7 +18,7 @@ export class RegisterUserService {
 
     async execute({
         name, email, password
-    }: registerUserService): Promise<registerUserResponse> {
+    }: registerUserServiceRequest): Promise<registerUserServiceResponse> {
         const password_hash = await hash(password, 6)
 
         const userWithSameEmail = await this.usersRepository.findByEmail(email);
