@@ -27,6 +27,15 @@ export class InMemoryCheckInsRepository implements CheckInsRepository {
         return checkOnSameDate
     }
 
+    async findManyByUserId(userId: string, page: number) {
+        return this.items
+            .filter((checkIn) => checkIn.user_Id === userId)
+            .slice((page - 1) * 20, page * 20);
+    }
+
+    async countByUserId(userId: string) {
+        return this.items.filter((checkIn) => checkIn.user_Id === userId).length;
+    }
 
     async create(data: Prisma.CheckInUncheckedCreateInput) {
         const checkIn = {
