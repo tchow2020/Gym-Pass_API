@@ -54,6 +54,4 @@ describe('Fetch User CheckIn History Service', () => {
             expect.objectContaining({ gym_Id: 'gym-22' }),
         ]);
     });
-
-
 })
