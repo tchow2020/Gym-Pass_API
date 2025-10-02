@@ -27,6 +27,26 @@ export class InMemoryCheckInsRepository implements CheckInsRepository {
         return checkOnSameDate
     }
 
+    async save(checkIn: CheckIn) {
+        const checkInIndex = this.items.findIndex((item) => item.id === checkIn.id);
+
+        if (checkInIndex >= 0) {
+            this.items[checkInIndex] = checkIn;
+        }
+
+        return checkIn;
+    }
+
+    async findById(id: string) {
+        const checkIn = this.items.find((checkIn) => checkIn.id === id);
+
+        if (!checkIn) {
+            return null;
+        }
+
+        return checkIn;
+    }
+
     async findManyByUserId(userId: string, page: number) {
         return this.items
             .filter((checkIn) => checkIn.user_Id === userId)
