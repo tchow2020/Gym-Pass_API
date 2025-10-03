@@ -4,7 +4,13 @@ import { usersRepository } from "../usersRepository";
 
 export class PrismaUsersRepository implements usersRepository {
     async findById(id: string): Promise<User | null> {
-        throw new Error("Method not implemented.");
+        const user = await prisma.user.findUnique({
+            where: {
+                id,
+            }
+        })
+        return user;
+
     }
 
     async create(data: Prisma.UserCreateInput) {
