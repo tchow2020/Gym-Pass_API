@@ -4,7 +4,7 @@ import { GymsRepository } from "@/repositories/gymsRepository";
 interface createGymServiceRequest {
     title: string;
     description: string | null;
-    phone: string;
+    phone: string | null;
     latitude: number;
     longitude: number;
 }
