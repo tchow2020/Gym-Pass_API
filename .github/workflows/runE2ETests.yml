@@ -11,7 +11,7 @@ jobs:
         image: bitnami/postgresql
         ports:
           - "5432:5432"
-        volumes:
+        env:
           - POSTGRESQL_USERNAME=rabbit
           - POSTGRESQL_PASSWORD=docker
           - POSTGRESQL_DATABASE=apiGymPass
