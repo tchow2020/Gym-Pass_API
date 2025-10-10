@@ -12,9 +12,9 @@ jobs:
         ports:
           - "5432:5432"
         env:
-          - POSTGRESQL_USERNAME=rabbit
-          - POSTGRESQL_PASSWORD=docker
-          - POSTGRESQL_DATABASE=apiGymPass
+          POSTGRESQL_USERNAME: rabbit
+          POSTGRESQL_PASSWORD: docker
+          POSTGRESQL_DATABASE: apiGymPass
 
     steps:
       - uses: actions/checkout@v3
