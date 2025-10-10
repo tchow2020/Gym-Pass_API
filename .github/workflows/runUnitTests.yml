@@ -12,8 +12,8 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: "20"
-          cache: "pnpm"
+          cache: "npm"
 
-      - run: pnpm ci
+      - run: npm ci
 
-      - run: pnpm test
+      - run: npm test
